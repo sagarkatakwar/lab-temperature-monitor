@@ -8,6 +8,10 @@ This repo is a **simulation** of that node, made later as a web page. The origin
 
 > Demo mode: simulated data. No sensor is connected and no messages are sent.
 
+![Pipeline: outside air, equipment and an air conditioner drive a simulated room. Its readings go to an alert rule and a time-to-limit estimate, which drive the alert cards and the live chart.](docs/pipeline.svg)
+
+*Figure 1. What the simulation does. The gap between the 28 °C alert and the 27.5 °C reset stops a noisy reading from repeating the same alert.*
+
 ![Dashboard with the current temperature, a chart of the last 6 hours and three alert channels](docs/demo.png)
 
 ## Try this
