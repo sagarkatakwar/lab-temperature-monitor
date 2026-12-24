@@ -41,7 +41,6 @@ Open `index.html` in a browser. There is nothing to install.
 | `src/simulator.js` | The pretend lab, the alert rule and the time-to-limit estimate |
 | `src/app.js` | The chart, buttons and alert list |
 | `docs/alert-test.html` | The test behind the results above |
-| `docs/alert-test.html` | The test behind the results above |
 | `docs/pipeline.py` | Draws Figure 1 |
 
 ## Limits
