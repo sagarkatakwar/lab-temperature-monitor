@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab temperature monitor</title>
+<meta name="description" content="A simulated lab you can overheat, to see how a temperature monitor sends its alerts.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<p class="demo">Demo mode: simulated data. No sensor is connected and no messages are sent.</p>
+<main>
+  <header>
+    <h1>Lab temperature monitor</h1>
+    <p>Switch the air conditioner off and watch what happens when the lab gets too hot. One second here is five minutes in the lab.</p>
+  </header>
+
+  <div class="board">
+    <section class="now" aria-label="Current temperature">
+      <p class="clock"><span id="clock"></span></p>
+      <p class="reading"><span id="temperature"></span><small>°C</small></p>
+      <p class="state" id="state" role="status"></p>
+      <p class="forecast" id="forecast"></p>
+
+      <div class="controls">
+        <button id="ac" class="main"></button>
+        <button id="oven"></button>
+      </div>
+      <label class="limit">Alert above <output id="limit-value"></output>
+        <input type="range" id="limit" min="25" max="35" step="0.5" value="28">
+      </label>
+    </section>
+
+    <section class="chart" aria-labelledby="h-chart">
+      <div class="chart-head">
+        <h2 id="h-chart">Last 6 hours, °C</h2>
+        <button id="pause" class="quiet">Pause</button>
+      </div>
+      <div id="plot" tabindex="0" role="application" aria-label="Line chart of lab temperature over the last 6 hours. Use the left and right arrow keys to read it."></div>
+      <div id="tip" role="status" hidden></div>
+    </section>
+  </div>
+
+  <section class="alerts" aria-labelledby="h-alerts">
+    <h2 id="h-alerts">Alerts</h2>
+    <ul class="channels">
+      <li id="app"><svg viewBox="-20 -20 40 40" aria-hidden="true"><path d="M-7 -17H7L10 -14V14L7 17H-7L-10 14V-14ZM-3 11H3"/></svg><div><b>Phone app</b><span></span></div></li>
+      <li id="sms"><svg viewBox="-20 -20 40 40" aria-hidden="true"><path d="M-16 -12H16V9H-2L-10 16V9H-16ZM-8 -5H8M-8 2H3"/></svg><div><b>SMS</b><span></span></div></li>
+      <li id="buzzer"><svg viewBox="-20 -20 40 40" aria-hidden="true"><path d="M-12 9L-9 5V-5L-4 -12H4L9 -5V5L12 9ZM-3 14H3"/></svg><div><b>Buzzer</b><span></span></div><button id="sound" class="quiet" aria-pressed="false">Sound off</button></li>
+    </ul>
+    <table id="log">
+      <thead><tr><th scope="col">Time</th><th scope="col">What happened</th><th scope="col" class="num">Reading</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <footer>
+    <p>This page is a new simulation of how my lab monitoring node behaves. It is not the original code.</p>
+    <p><a href="https://github.com/sagarkatakwar/lab-temperature-monitor">Code</a> <a href="https://github.com/sagarkatakwar">Sagar Katakwar on GitHub</a></p>
+  </footer>
+</main>
+<script src="src/simulator.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
