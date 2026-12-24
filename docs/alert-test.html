@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alert test</title>
+<style>:root{color-scheme:light dark}body{font:17px/1.6 system-ui,sans-serif;max-width:40em;margin:40px auto;padding:0 20px}td,th{text-align:left;padding:6px 24px 6px 0}</style>
+<h1>Alert test</h1>
+<p>2,000 simulated days. In each one the air conditioner fails at a random time between 7 AM and 5 PM, and is fixed three hours later.</p>
+<table id="out"></table>
+<script src="../src/simulator.js"></script>
+<script>
+// Fixed random numbers, so the result is the same every time.
+let seed = 1;
+Math.random = () => {
+  seed = (seed + 0x6d2b79f5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+
+const RUNS = 2000, LIMIT = 28, wait = [];
+let repeated = 0, repeatedWithoutGap = 0;
+for (let run = 0; run < RUNS; run++) {
+  const lab = createLab(6 * 60), monitor = createMonitor(LIMIT);
+  const fails = 60 + Math.floor(Math.random() * 600);
+  let alerts = 0, simpleAlerts = 0, over = false;
+  for (let i = 0; i < fails + 360; i++) {
+    if (i === fails) lab.acWorks = false;
+    if (i === fails + 180) lab.acWorks = true;
+    const { temperature } = lab.step();
+    if (monitor.check(temperature) === "alert" && ++alerts === 1) wait.push(i - fails);
+    // The same rule with no gap: it resets as soon as the reading is back at the limit.
+    if (temperature > LIMIT && !over) simpleAlerts++;
+    over = temperature > LIMIT;
+  }
+  repeated += alerts > 1;
+  repeatedWithoutGap += simpleAlerts > 1;
+}
+wait.sort((a, b) => a - b);
+const at = (share) => wait[Math.floor(share * wait.length)];
+const percent = (n) => `${((100 * n) / RUNS).toFixed(1)}%`;
+document.getElementById("out").innerHTML = [
+  ["Days with an alert", percent(wait.length)],
+  ["Minutes from failure to alert, median", at(0.5)],
+  ["Middle 90% of days", `${at(0.05)} to ${at(0.95)} minutes`],
+  ["Days with a repeated alert", percent(repeated)],
+  ["The same without the half degree gap", percent(repeatedWithoutGap)],
+].map(([name, value]) => `<tr><th>${name}</th><td>${value}</td></tr>`).join("");
+</script>
+</html>
